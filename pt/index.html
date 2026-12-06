@@ -44,10 +44,11 @@ a{color:inherit}
 .lang ul a{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px;padding:0 12px;border-radius:10px;text-decoration:none;font-size:15px;color:var(--ink)}
 .lang ul a:hover{background:var(--cream)}
 .lang ul a[aria-current="page"]{font-weight:700}
+.hero-copy{container-type:inline-size}
 .hero{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,0.85fr);gap:48px;align-items:center;padding-top:32px;padding-bottom:96px}
 .tagline{display:inline-flex;align-items:center;gap:8px;margin:0 0 20px;padding:8px 16px 8px 10px;border-radius:999px;background:var(--violet);color:#fff;font-size:15px;font-weight:600}
 .tagline svg{flex-shrink:0}
-h1{font-family:var(--display);font-weight:800;font-size:clamp(40px,6.4vw,84px);line-height:1.02;letter-spacing:-0.03em;margin:0 0 28px;max-width:11ch}
+h1{font-family:var(--display);font-weight:800;font-size:min(clamp(40px,6.4vw,84px),calc(100cqi / var(--fit,6)));line-height:1.02;letter-spacing:-0.03em;margin:0 0 28px;max-width:11ch}
 .lead{font-size:clamp(18px,1.6vw,21px);line-height:1.5;max-width:34ch;margin:0 0 32px;color:#2A2C33}
 .soon{display:inline-flex;align-items:center;gap:10px;background:var(--ink);color:#fff;border-radius:999px;padding:12px 20px 12px 14px;font-size:15px;font-weight:600}
 .soon svg{flex-shrink:0}
@@ -144,7 +145,7 @@ h1{font-family:var(--display);font-weight:800;font-size:clamp(40px,6.4vw,84px);l
 .end p{margin:0}
 .end-m{flex-shrink:0;line-height:0}
 @media (max-width:1100px){.ai{grid-template-columns:repeat(2,minmax(0,1fr))}.c-price,.c-seller,.c-parcels,.c-forecast{grid-column:span 6}}
-.foot-band{background:var(--ink);color:#fff;overflow:hidden}
+.foot-band{background:var(--ink);color:#fff;overflow-x:clip}
 .foot{padding-top:64px;padding-bottom:28px}
 .foot-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 24px}
 .foot-tag{display:flex;align-items:center;gap:8px;margin:0;font-size:16px;font-weight:600;color:var(--lime)}
@@ -180,6 +181,7 @@ h1{font-family:var(--display);font-weight:800;font-size:clamp(40px,6.4vw,84px);l
   .end h2{font-size:26px}
   .foot{padding-top:48px;padding-bottom:24px}
   .foot-word{margin:40px 0 28px}
+  .foot .lang ul{right:auto;left:0}
 }
 .progress{position:fixed;top:0;left:0;right:0;z-index:50;height:4px;background:linear-gradient(90deg,var(--lime),var(--violet),var(--coral));transform:scaleX(0);transform-origin:0 50%;pointer-events:none}
 .card,.ai li,.more li{transition:translate .3s ease,background-color .2s ease,border-color .2s ease,color .2s ease}
@@ -225,9 +227,9 @@ h1{font-family:var(--display);font-weight:800;font-size:clamp(40px,6.4vw,84px);l
 </header>
 <main>
   <section class="wrap hero">
-    <div>
+    <div class="hero-copy">
       <p class="tagline"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2Q12 12 22 12Q12 12 12 22Q12 12 2 12Q12 12 12 2Z" fill="#D7FF3D"/></svg>Assistente de compras com IA</p>
-      <h1>Confira antes de comprar</h1>
+      <h1 style="--fit:5.6">Confira antes de comprar</h1>
       <p class="lead">O Lupik olha o histórico de preços, o vendedor e as avaliações e fala sem rodeios: compre, espere ou deixe pra lá.</p>
       <p class="soon"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2Q12 12 22 12Q12 12 12 22Q12 12 2 12Q12 12 12 2Z" fill="#D7FF3D"/></svg>Em breve na App Store e no Google Play</p>
     </div>
